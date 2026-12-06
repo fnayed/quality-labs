@@ -68,3 +68,29 @@ def test_stats(client):
     r = client.post("/api/tasks", json={"title": "b"})
     client.patch(f"/api/tasks/{r.json()['id']}", json={"done": True})
     assert client.get("/api/tasks/stats").json() == {"total": 2, "done": 1, "open": 1}
+
+
+# --- Відтворення інциденту INC-001: БД стає недоступною після старту API ---
+
+
+@pytest.fixture()
+def db_down(client, monkeypatch):
+    from sqlalchemy import create_engine
+    from sqlalchemy.orm import sessionmaker
+
+    from app import db
+
+    unreachable = create_engine("postgresql+psycopg://app:app@127.0.0.1:1/tasks")
+    monkeypatch.setattr(db, "SessionLocal", sessionmaker(bind=unreachable))
+    with TestClient(app, raise_server_exceptions=False) as c:
+        yield c
+
+
+def test_health_reports_db_outage(db_down):
+    assert db_down.get("/api/health").status_code == 503
+
+
+def test_db_outage_returns_json_error(db_down):
+    r = db_down.get("/api/tasks")
+    assert r.status_code == 503
+    assert r.json() == {"detail": "Database unavailable"}

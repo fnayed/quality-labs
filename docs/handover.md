@@ -21,7 +21,7 @@ tags: [ops]
 ## Шлях онбордингу
 
 1. Прочитати README і виконати `docker compose up --build`.
-2. Прочитати SDD, відкрити http://localhost:8000/docs.
+2. Прочитати SDD, відкрити <http://localhost:8000/docs>.
 3. Запустити `pytest` у `backend/`.
 4. Прочитати ISD: порядок старту, RTO/RPO, резервні копії.
 5. Прочитати ADR-0001 і ADR-0002.

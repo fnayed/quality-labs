@@ -10,6 +10,7 @@ tags: [ops]
 1. Налаштувати [локальне середовище](local-setup.md).
 2. Дотримуватися [стандартів коду](code-standards.md).
 3. Створити гілку від `main`, відкрити Pull Request.
+4. Ознайомитися з [процесом релізу](release-process.md).
 
 ## Чек-лист «docs-or-don't-merge»
 

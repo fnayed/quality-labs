@@ -101,3 +101,10 @@ def delete_task(task_id: int, db: Session = Depends(get_db)):
         raise HTTPException(status_code=404, detail="Task not found")
     db.delete(task)
     db.commit()
+
+
+@app.get("/api/tasks/stats")
+def tasks_stats(db: Session = Depends(get_db)):
+    total = db.query(Task).count()
+    done = db.query(Task).filter(Task.done.is_(True)).count()
+    return {"total": total, "done": done, "open": total - done}

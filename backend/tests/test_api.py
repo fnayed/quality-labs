@@ -61,3 +61,10 @@ def test_delete(client):
 def test_not_found(client):
     assert client.patch("/api/tasks/999", json={"done": True}).status_code == 404
     assert client.delete("/api/tasks/999").status_code == 404
+
+
+def test_stats(client):
+    client.post("/api/tasks", json={"title": "a"})
+    r = client.post("/api/tasks", json={"title": "b"})
+    client.patch(f"/api/tasks/{r.json()['id']}", json={"done": True})
+    assert client.get("/api/tasks/stats").json() == {"total": 2, "done": 1, "open": 1}

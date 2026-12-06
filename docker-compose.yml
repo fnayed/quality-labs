@@ -16,6 +16,11 @@ services:
 
   # Бекенд (Python + FastAPI)
   backend:
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
     build: ./backend
     environment:
       DATABASE_URL: postgresql+psycopg://app:app@db:5432/tasks
@@ -31,7 +36,8 @@ services:
   frontend:
     build: ./frontend
     depends_on:
-      - backend
+      backend:
+        condition: service_healthy
     ports:
       - "8080:80"
 

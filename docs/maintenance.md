@@ -1,3 +1,10 @@
+---
+owner: fnayed
+status: published
+review_date: 2027-03-06
+tags: [ops]
+---
+
 # Регламент підтримки документації
 
 Правило: **зміна коду = зміна документації.** Pull Request не зливається в `main`

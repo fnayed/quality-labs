@@ -16,6 +16,7 @@ log = logging.getLogger("app")
 
 
 def init_db(attempts: int = 15, delay: float = 2.0) -> None:
+    """Створює схему БД, повторюючи спроби, поки база не стане доступною."""
     # База може стартувати пізніше за бекенд (Kubernetes не гарантує порядок),
     # тому пробуємо кілька разів, перш ніж здатися
     for attempt in range(1, attempts + 1):
@@ -56,11 +57,13 @@ class TaskOut(BaseModel):
 
 @app.get("/api/health")
 def health():
+    """Перевірка доступності процесу API."""
     return {"status": "ok"}
 
 
 @app.get("/api/info")
 def info():
+    """Версія, середовище, рівень логування та ім'я хоста."""
     return {
         "version": config.APP_VERSION,
         "env": config.APP_ENV,
@@ -71,11 +74,13 @@ def info():
 
 @app.get("/api/tasks", response_model=list[TaskOut])
 def list_tasks(db: Session = Depends(get_db)):
+    """Повертає всі задачі, впорядковані за id."""
     return db.query(Task).order_by(Task.id).all()
 
 
 @app.post("/api/tasks", response_model=TaskOut, status_code=201)
 def create_task(data: TaskCreate, db: Session = Depends(get_db)):
+    """Створює задачу зі статусом done=False."""
     task = Task(title=data.title, done=False)
     db.add(task)
     db.commit()
@@ -85,6 +90,7 @@ def create_task(data: TaskCreate, db: Session = Depends(get_db)):
 
 @app.patch("/api/tasks/{task_id}", response_model=TaskOut)
 def update_task(task_id: int, data: TaskUpdate, db: Session = Depends(get_db)):
+    """Змінює статус задачі; 404, якщо задачі немає."""
     task = db.get(Task, task_id)
     if task is None:
         raise HTTPException(status_code=404, detail="Task not found")
@@ -96,6 +102,7 @@ def update_task(task_id: int, data: TaskUpdate, db: Session = Depends(get_db)):
 
 @app.delete("/api/tasks/{task_id}", status_code=204)
 def delete_task(task_id: int, db: Session = Depends(get_db)):
+    """Видаляє задачу; 404, якщо задачі немає."""
     task = db.get(Task, task_id)
     if task is None:
         raise HTTPException(status_code=404, detail="Task not found")
@@ -105,6 +112,7 @@ def delete_task(task_id: int, db: Session = Depends(get_db)):
 
 @app.get("/api/tasks/stats")
 def tasks_stats(db: Session = Depends(get_db)):
+    """Кількість усіх, виконаних і відкритих задач."""
     total = db.query(Task).count()
     done = db.query(Task).filter(Task.done.is_(True)).count()
     return {"total": total, "done": done, "open": total - done}

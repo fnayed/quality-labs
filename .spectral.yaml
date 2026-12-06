@@ -1,0 +1,31 @@
+extends: ["spectral:oas"]
+rules:
+  operation-description: error
+  operation-operationId: error
+  operation-tags: error
+  info-contact: error
+  oas3-api-servers: warn
+  # кожна схема в components.schemas має приклад
+  schema-has-example:
+    description: Кожна схема в components.schemas має example
+    severity: error
+    given: "$.components.schemas[*]"
+    then:
+      field: example
+      function: truthy
+  # кожна операція описує код 500
+  operation-has-server-error:
+    description: Кожна операція описує код 500
+    severity: error
+    given: "$.paths[*][get,post,patch,delete].responses"
+    then:
+      field: "500"
+      function: truthy
+  # 4xx/5xx посилаються на спільні відповіді з єдиною схемою Error
+  error-responses-use-shared:
+    description: Коди помилок посилаються на components.responses
+    severity: error
+    given: "$.paths[*][get,post,patch,delete].responses[?(@property >= '400')]"
+    then:
+      field: "$ref"
+      function: truthy

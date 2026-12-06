@@ -17,8 +17,8 @@
 ## Онбординг
 
 1. Цей README.
-2. [docs/sdd.md](docs/sdd.md) — як влаштована система.
-3. [docs/isd.md](docs/isd.md) — де і як вона працює.
+2. [docs/architecture/sdd.md](docs/architecture/sdd.md) — як влаштована система.
+3. [docs/architecture/isd.md](docs/architecture/isd.md) — де і як вона працює.
 4. [docs/architecture/adr/](docs/architecture/adr/) — чому прийняті такі рішення.
 5. Запустити тести: `cd backend && pytest`.
 
@@ -28,3 +28,15 @@
 - `frontend/` — веб-сторінка (nginx, HTML/JS)
 - `docs/` — документація
 - `.github/workflows/ci.yml` — CI: лінт і тести
+
+## Документація
+
+База знань: <https://fnayed.github.io/quality-labs/> (збирається з `docs/` конвеєром
+`.github/workflows/docs.yml`).
+
+| Перевірка (Definition of Done) | Інструмент |
+|---|---|
+| Контракти API | Spectral + contract-тест |
+| Розмітка | markdownlint |
+| Посилання і навігація | `mkdocs build --strict` |
+| Актуальність | `review_date` у front matter |

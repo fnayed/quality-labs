@@ -1,3 +1,10 @@
+---
+owner: fnayed
+status: published
+review_date: 2027-06-04
+tags: [architecture]
+---
+
 # ADR-0001. PostgreSQL як основне сховище
 
 - **Статус:** Accepted

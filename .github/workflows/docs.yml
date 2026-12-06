@@ -1,0 +1,82 @@
+name: docs
+
+# Конвеєр документації: «не збирається — не їде»
+on:
+  push:
+    branches: [main, "lab-*"]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "0 6 * * 1" # щопонеділка — аудит review_date
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # повна історія для git-revision-date-localized
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-docs.txt
+
+      - name: Install MkDocs Material
+        run: pip install -r requirements-docs.txt
+
+      - name: Markdown lint
+        uses: DavidAnson/markdownlint-cli2-action@v19
+        with:
+          globs: "docs/**/*.md"
+
+      - name: OpenAPI lint (Spectral)
+        run: npx --yes @stoplight/spectral-cli@6 lint docs/api/openapi.yaml --fail-severity=error
+
+      - name: Review dates audit
+        run: bash scripts/check_review_dates.sh
+
+      - name: Strict build
+        run: mkdocs build --strict
+
+      - name: Deploy to GitHub Pages
+        if: github.event_name == 'push'
+        run: |
+          git config user.name "${GITHUB_ACTOR}"
+          git config user.email "${GITHUB_ACTOR_ID}+${GITHUB_ACTOR}@users.noreply.github.com"
+          mkdocs gh-deploy --force --no-history
+
+  contract:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - run: pip install -r requirements.txt
+      - name: Contract test (openapi.yaml vs live API)
+        run: pytest -v tests/test_contract.py
+
+  sdk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate Python SDK (OpenAPI Generator)
+        run: |
+          docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/local" openapitools/openapi-generator-cli:v7.10.0 generate \
+            -i /local/docs/api/openapi.yaml -g python -o /local/sdk-client --package-name task_list_client
+          ls sdk-client sdk-client/task_list_client/api
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sdk-client
+          path: sdk-client

@@ -1,3 +1,10 @@
+---
+owner: fnayed
+status: published
+review_date: 2027-03-06
+tags: [ops]
+---
+
 # Infrastructure Specification Document — Task List
 
 ## Середовища

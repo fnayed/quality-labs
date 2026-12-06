@@ -1,3 +1,10 @@
+---
+owner: fnayed
+status: published
+review_date: 2027-06-04
+tags: [architecture]
+---
+
 # ADR-0002. Синхронний REST API на FastAPI
 
 - **Статус:** Accepted

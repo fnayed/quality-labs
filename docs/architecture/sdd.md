@@ -1,3 +1,10 @@
+---
+owner: fnayed
+status: published
+review_date: 2027-06-04
+tags: [architecture]
+---
+
 # System Design Document — Task List
 
 ## C4: контейнерна діаграма
@@ -47,4 +54,4 @@ erDiagram
 | DELETE | `/api/tasks/{id}` | — | 204; 404 |
 | GET | `/api/tasks/stats` | — | 200 `{total, done, open}` |
 
-Рішення: [ADR-0001](architecture/adr/ADR-0001-postgresql.md), [ADR-0002](architecture/adr/ADR-0002-fastapi-rest.md).
+Рішення: [ADR-0001](adr/ADR-0001-postgresql.md), [ADR-0002](adr/ADR-0002-fastapi-rest.md).

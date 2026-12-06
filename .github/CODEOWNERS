@@ -1,0 +1,5 @@
+# Власник документації: зміни в docs/ і контракті API не зливаються без його рев'ю
+/docs/                  @fnayed
+/docs/api/openapi.yaml  @fnayed
+/mkdocs.yml             @fnayed
+/.github/workflows/     @fnayed

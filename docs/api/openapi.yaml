@@ -1,0 +1,244 @@
+openapi: 3.0.3
+info:
+  title: Task List API
+  version: 1.1.0
+  description: REST API застосунку «Список задач». Контракт є джерелом істини (ADR-0003).
+  contact:
+    name: fnayed
+    url: https://github.com/fnayed/quality-labs
+servers:
+  - url: http://localhost:8000
+    description: Локальний запуск (docker compose)
+tags:
+  - name: tasks
+    description: Робота із задачами
+  - name: service
+    description: Службові ендпоінти
+paths:
+  /api/health:
+    get:
+      tags: [service]
+      operationId: getHealth
+      summary: Перевірка доступності
+      description: Повертає status=ok, якщо процес API працює. Використовується health-перевірками.
+      responses:
+        "200":
+          description: Сервіс працює
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Health"
+        "500":
+          $ref: "#/components/responses/ServerError"
+  /api/info:
+    get:
+      tags: [service]
+      operationId: getInfo
+      summary: Інформація про екземпляр
+      description: Версія застосунку, середовище, рівень логування та ім'я хоста (пода).
+      responses:
+        "200":
+          description: Інформація про екземпляр
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Info"
+        "500":
+          $ref: "#/components/responses/ServerError"
+  /api/tasks:
+    get:
+      tags: [tasks]
+      operationId: listTasks
+      summary: Список задач
+      description: Повертає всі задачі, впорядковані за id.
+      responses:
+        "200":
+          description: Масив задач
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Task"
+              example:
+                - { id: 1, title: Купити молоко, done: false }
+                - { id: 2, title: Здати ЛР11, done: true }
+        "500":
+          $ref: "#/components/responses/ServerError"
+    post:
+      tags: [tasks]
+      operationId: createTask
+      summary: Створити задачу
+      description: Створює задачу зі статусом done=false.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TaskCreate"
+      responses:
+        "201":
+          description: Задачу створено
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Task"
+        "422":
+          $ref: "#/components/responses/ValidationError"
+        "500":
+          $ref: "#/components/responses/ServerError"
+  /api/tasks/stats:
+    get:
+      tags: [tasks]
+      operationId: getTaskStats
+      summary: Статистика задач
+      description: Кількість усіх, виконаних і відкритих задач (додано у ЛР10).
+      responses:
+        "200":
+          description: Статистика
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TaskStats"
+        "500":
+          $ref: "#/components/responses/ServerError"
+  /api/tasks/{task_id}:
+    parameters:
+      - name: task_id
+        in: path
+        required: true
+        description: Ідентифікатор задачі
+        schema:
+          type: integer
+          minimum: 1
+          example: 1
+    patch:
+      tags: [tasks]
+      operationId: updateTask
+      summary: Змінити статус задачі
+      description: Позначає задачу виконаною або невиконаною.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TaskUpdate"
+      responses:
+        "200":
+          description: Оновлена задача
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Task"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "422":
+          $ref: "#/components/responses/ValidationError"
+        "500":
+          $ref: "#/components/responses/ServerError"
+    delete:
+      tags: [tasks]
+      operationId: deleteTask
+      summary: Видалити задачу
+      description: Видаляє задачу безповоротно.
+      responses:
+        "204":
+          description: Задачу видалено
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "422":
+          $ref: "#/components/responses/ValidationError"
+        "500":
+          $ref: "#/components/responses/ServerError"
+components:
+  responses:
+    NotFound:
+      description: Задачу не знайдено
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+          example: { detail: Task not found }
+    ValidationError:
+      description: Некоректні вхідні дані
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+          example:
+            detail:
+              - { loc: [body, title], msg: String should have at least 1 character, type: string_too_short }
+    ServerError:
+      description: Внутрішня помилка сервера
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+          example: { detail: Internal Server Error }
+  schemas:
+    Task:
+      type: object
+      description: Задача
+      required: [id, title, done]
+      properties:
+        id: { type: integer, example: 1 }
+        title: { type: string, minLength: 1, maxLength: 200, example: Купити молоко }
+        done: { type: boolean, example: false }
+      example: { id: 1, title: Купити молоко, done: false }
+    TaskCreate:
+      type: object
+      description: Дані для створення задачі
+      required: [title]
+      properties:
+        title: { type: string, minLength: 1, maxLength: 200, example: Купити молоко }
+      example: { title: Купити молоко }
+    TaskUpdate:
+      type: object
+      description: Зміна статусу
+      required: [done]
+      properties:
+        done: { type: boolean, enum: [true, false], example: true }
+      example: { done: true }
+    TaskStats:
+      type: object
+      description: Зведена статистика
+      required: [total, done, open]
+      properties:
+        total: { type: integer, minimum: 0, example: 5 }
+        done: { type: integer, minimum: 0, example: 2 }
+        open: { type: integer, minimum: 0, example: 3 }
+      example: { total: 5, done: 2, open: 3 }
+    Health:
+      type: object
+      description: Стан сервісу
+      required: [status]
+      properties:
+        status: { type: string, enum: [ok], example: ok }
+      example: { status: ok }
+    Info:
+      type: object
+      description: Інформація про екземпляр API
+      required: [version, env, log_level, pod]
+      properties:
+        version: { type: string, example: 1.1.0 }
+        env: { type: string, example: docker-compose }
+        log_level: { type: string, enum: [DEBUG, INFO, WARNING, ERROR], example: INFO }
+        pod: { type: string, example: backend-7d9f }
+      example: { version: 1.1.0, env: docker-compose, log_level: INFO, pod: backend-7d9f }
+    Error:
+      type: object
+      description: Єдиний формат помилки для всіх маршрутів
+      required: [detail]
+      properties:
+        detail:
+          description: Текст помилки або перелік помилок валідації
+          oneOf:
+            - type: string
+            - type: array
+              items:
+                type: object
+                properties:
+                  loc: { type: array, items: { oneOf: [{ type: string }, { type: integer }] } }
+                  msg: { type: string }
+                  type: { type: string }
+      example: { detail: Task not found }

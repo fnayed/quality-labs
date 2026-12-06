@@ -1,13 +1,20 @@
+---
+owner: fnayed
+status: published
+review_date: 2027-03-06
+tags: [ops]
+---
+
 # Пакет передачі знань (Handover Package)
 
 ## Карта знань
 
 | Питання | Документ |
 |---|---|
-| Що це і як запустити? | [README](../README.md) |
-| Як влаштовано? | [SDD](sdd.md) |
-| Де і як працює? | [ISD](isd.md) |
-| Чому так? | [ADR](architecture/adr/) |
+| Що це і як запустити? | [Головна](index.md) |
+| Як влаштовано? | [SDD](architecture/sdd.md) |
+| Де і як працює? | [ISD](architecture/isd.md) |
+| Чому так? | [ADR-0001](architecture/adr/ADR-0001-postgresql.md) |
 | Хто відповідає за документи? | [Регламент](maintenance.md) |
 | Що вже перевірено аудитом? | [Аудит](audit/inventory.md) |
 

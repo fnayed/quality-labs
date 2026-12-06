@@ -24,6 +24,7 @@ rules:
   # 4xx/5xx посилаються на спільні відповіді з єдиною схемою Error
   error-responses-use-shared:
     description: Коди помилок посилаються на components.responses
+    resolved: false
     severity: error
     given: "$.paths[*][get,post,patch,delete].responses[?(@property >= '400')]"
     then:

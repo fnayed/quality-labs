@@ -2,8 +2,10 @@ import logging
 import time
 from contextlib import asynccontextmanager
 
-from fastapi import Depends, FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException, Request
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
+from sqlalchemy import text
 from sqlalchemy.exc import OperationalError, ProgrammingError
 from sqlalchemy.orm import Session
 
@@ -39,6 +41,13 @@ async def lifespan(app: FastAPI):
 app = FastAPI(title="Task List API", lifespan=lifespan)
 
 
+@app.exception_handler(OperationalError)
+async def db_unavailable(request: Request, exc: OperationalError):
+    """Відмова БД повертається як 503 у форматі Error з контракту (CAPA-2, INC-001)."""
+    log.error("БД недоступна: %s %s", request.method, request.url.path)
+    return JSONResponse(status_code=503, content={"detail": "Database unavailable"})
+
+
 class TaskCreate(BaseModel):
     title: str = Field(min_length=1, max_length=200)
 
@@ -56,8 +65,9 @@ class TaskOut(BaseModel):
 
 
 @app.get("/api/health")
-def health():
-    """Перевірка доступності процесу API."""
+def health(db: Session = Depends(get_db)):
+    """Перевірка доступності API разом із БД: 503, якщо БД недоступна (CAPA-1, INC-001)."""
+    db.execute(text("SELECT 1"))
     return {"status": "ok"}
 
 

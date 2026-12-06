@@ -58,7 +58,15 @@ nav:
       - "ADR-0001 PostgreSQL": architecture/adr/ADR-0001-postgresql.md
       - "ADR-0002 FastAPI REST": architecture/adr/ADR-0002-fastapi-rest.md
       - "ADR-0003 API-first": architecture/adr/ADR-0003-api-first-openapi.md
-  - Супровід:
+  - Експлуатація (SRE):
+      - "RB-001 Реліз і відкат": runbooks/RB-001.md
+      - SLA / SLO / SLI: sre/slo.md
+      - "RFC-001": changes/RFC-001.md
+      - "CCB-001": changes/CCB-001.md
+      - "INC-001 Post-Mortem": incidents/INC-001.md
+      - "Legacy: init_db": legacy/init-db.md
+      - План супроводу: maintenance-plan.md
+  - Супровід документації:
       - Регламент підтримки: maintenance.md
       - Аудит документації: audit/inventory.md
       - Handover: handover.md

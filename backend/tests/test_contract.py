@@ -66,7 +66,7 @@ def test_every_api_operation_is_documented():
 
 
 def test_version_matches_code():
-    assert SPEC["info"]["version"] == "1.1.0"
+    assert SPEC["info"]["version"] == "1.1.1"
 
 
 def test_responses_match_contract(client):
@@ -82,3 +82,16 @@ def test_responses_match_contract(client):
     check(client.patch("/api/tasks/999", json={"done": True}), "/api/tasks/{task_id}", "patch")
     check(client.delete("/api/tasks/999"), "/api/tasks/{task_id}", "delete")
     check(client.delete(f"/api/tasks/{task_id}"), "/api/tasks/{task_id}", "delete")
+
+
+def test_db_outage_matches_contract(client, monkeypatch):
+    from sqlalchemy import create_engine
+    from sqlalchemy.orm import sessionmaker
+
+    from app import db
+
+    unreachable = create_engine("postgresql+psycopg://a:a@127.0.0.1:1/a")
+    monkeypatch.setattr(db, "SessionLocal", sessionmaker(bind=unreachable))
+    with TestClient(app, raise_server_exceptions=False) as c:
+        check(c.get("/api/health"), "/api/health", "get")
+        check(c.get("/api/tasks"), "/api/tasks", "get")

@@ -8,7 +8,7 @@ C4Container
   Person(user, "Користувач", "Веде список задач у браузері")
   System_Boundary(s, "Task List") {
     Container(fe, "Frontend", "nginx, HTML/JS", "Сторінка, проксування /api")
-    Container(api, "Backend API", "Python 3.12, FastAPI", "CRUD задач, health, info")
+    Container(api, "Backend API", "Python 3.12, FastAPI", "CRUD задач, статистика, health, info")
     ContainerDb(db, "Database", "PostgreSQL 16", "Таблиця tasks")
   }
   Rel(user, fe, "HTTP", ":8080")
@@ -21,7 +21,7 @@ C4Container
 | Компонент | Відповідальність | Залежності | Взаємодіє з | Розгортання |
 |---|---|---|---|---|
 | Frontend | сторінка списку задач, лічильник виконаних, проксування `/api` | nginx, `app.js`, `utils.js` | Backend API | [ISD: Frontend](isd.md#frontend) |
-| Backend API | CRUD, валідація Pydantic, створення схеми з повторними спробами (`init_db`) | FastAPI, SQLAlchemy 2, psycopg 3 | Frontend, Database | [ISD: Backend](isd.md#backend) |
+| Backend API | CRUD, статистика задач, валідація Pydantic, створення схеми з повторними спробами (`init_db`) | FastAPI, SQLAlchemy 2, psycopg 3 | Frontend, Database | [ISD: Backend](isd.md#backend) |
 | Database | зберігання задач | PostgreSQL 16, том `db-data` | Backend API | [ISD: Database](isd.md#database) |
 
 ## Модель даних
@@ -45,5 +45,6 @@ erDiagram
 | POST | `/api/tasks` | `{"title": str}` | 201 `Task`; 422 |
 | PATCH | `/api/tasks/{id}` | `{"done": bool}` | 200 `Task`; 404 |
 | DELETE | `/api/tasks/{id}` | — | 204; 404 |
+| GET | `/api/tasks/stats` | — | 200 `{total, done, open}` |
 
 Рішення: [ADR-0001](architecture/adr/ADR-0001-postgresql.md), [ADR-0002](architecture/adr/ADR-0002-fastapi-rest.md).

@@ -27,7 +27,10 @@
 
 ## Порядок старту
 
-`db` (healthy) → `backend` → `frontend`.
+`db` (healthy) → `backend` (healthy, `GET /api/health`) → `frontend`.
+
+Frontend не стартує, доки backend не пройде health-перевірку: при падінні бекенду
+спочатку відновлюють БД, потім backend, і лише після цього frontend.
 
 ## CI/CD
 

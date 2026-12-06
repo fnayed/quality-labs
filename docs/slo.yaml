@@ -1,0 +1,44 @@
+# Специфікація рівня послуг Task List API («як код»)
+# SLA — зовнішня обіцянка (консервативніша), SLO — внутрішня ціль команди.
+# Error Budget = (100% − SLO) × вікно; вікно 30 днів = 43 200 хв.
+service: task-list-api
+owner: fnayed
+window: 30d
+window_minutes: 43200
+
+slis:
+  - id: availability
+    description: Частка успішних запитів до /api/* (усі коди, крім 5xx) за 30 днів
+    good_events: count(http_requests{path=~"/api/.*", status!~"5.."})
+    total_events: count(http_requests{path=~"/api/.*"})
+    slo: 99.5
+    sla: 99.0
+    error_budget_minutes: 216      # (100 − 99.5) % × 43 200
+    sla_buffer_minutes: 216        # (99.5 − 99.0) % × 43 200
+
+  - id: latency
+    description: Частка запитів до /api/tasks* з латентністю p95 < 300 мс за 30 днів
+    good_events: count(http_request_duration_ms{path=~"/api/tasks.*"} < 300)
+    total_events: count(http_request_duration_ms{path=~"/api/tasks.*"})
+    slo: 99.0
+    sla: 97.0
+    error_budget_minutes: 432      # 1 % × 43 200
+    sla_buffer_minutes: 864        # 2 % × 43 200
+
+  - id: health
+    description: Частка хвилинних перевірок GET /api/health з кодом 200 (перевіряє і БД)
+    good_events: count(probe_success{target="/api/health"} == 1)
+    total_events: count(probe_success{target="/api/health"})
+    slo: 99.9
+    sla: 99.5
+    error_budget_minutes: 43       # 0.1 % × 43 200 = 43.2
+    sla_buffer_minutes: 173        # 0.4 % × 43 200 = 172.8
+
+error_budget_policy:
+  - when: budget_remaining > 50%
+    action: релізи за звичайним процесом CCB
+  - when: 0% < budget_remaining <= 50%
+    action: лише стандартні та нормальні зміни з планом відкату; кожен реліз — з RB-001
+  - when: budget_remaining <= 0%
+    action: change freeze — функціональні релізи заборонені до кінця вікна, дозволені лише
+      термінові зміни зі стабільності (рішення CCB)

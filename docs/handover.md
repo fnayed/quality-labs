@@ -23,7 +23,7 @@
 
 ```text
 $ git shortlog -sn
-     8  fnayed
+     7  fnayed
 ```
 
 **Bus Factor = 1.** Single points of knowledge:

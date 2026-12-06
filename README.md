@@ -1,18 +1,29 @@
 # Task List — інженерія якості та супровід програмних систем
 
-Навчальний вебзастосунок «Список задач» (FastAPI + PostgreSQL + nginx), на якому
-виконуються лабораторні роботи з дисципліни «Інженерія якості та супровід програмних систем».
+## Призначення
 
-## Запуск
+«Список задач» — вебзастосунок для ведення особистих справ: додати задачу, позначити
+виконаною, видалити. Сторінка показує лічильник виконаних задач. Проєкт використовується
+для лабораторних робіт з дисципліни «Інженерія якості та супровід програмних систем».
 
-```bash
-docker compose up --build
-```
+## Швидкий старт (5 хвилин)
 
-Застосунок: http://localhost:8080, API: http://localhost:8000/docs
+1. Встановити Docker Desktop.
+2. `git clone https://github.com/fnayed/quality-labs && cd quality-labs`
+3. `docker compose up --build`
+4. Відкрити http://localhost:8080 (API-довідка: http://localhost:8000/docs)
+
+## Онбординг
+
+1. Цей README.
+2. [docs/sdd.md](docs/sdd.md) — як влаштована система.
+3. [docs/isd.md](docs/isd.md) — де і як вона працює.
+4. [docs/architecture/adr/](docs/architecture/adr/) — чому прийняті такі рішення.
+5. Запустити тести: `cd backend && pytest`.
 
 ## Структура
 
 - `backend/` — REST API (Python 3.12, FastAPI, SQLAlchemy)
 - `frontend/` — веб-сторінка (nginx, HTML/JS)
+- `docs/` — документація
 - `.github/workflows/ci.yml` — CI: лінт і тести

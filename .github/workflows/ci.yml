@@ -1,0 +1,73 @@
+name: CI
+
+# Пайплайн запускається на кожен Pull Request у main, на push у main
+# і на push тегу версії (v1.0.0, v1.1.0, ...) — тоді образи отримують тег версії
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  # ---------- Бекенд: збірка, лінт, тести ----------
+  backend:
+    name: backend
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip # кешування pip-залежностей
+          cache-dependency-path: backend/requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt ruff==0.8.4
+
+      - name: Build
+        run: python -m compileall -q app
+
+      - name: Lint (Ruff)
+        run: |
+          ruff check --output-format=github .
+          ruff format --check .
+
+      - name: Test (pytest)
+        run: pytest -v
+
+  # ---------- Фронтенд: збірка, лінт, тести ----------
+  frontend:
+    name: frontend
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm # кешування npm-залежностей
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Lint (ESLint)
+        run: npm run lint
+
+      - name: Test (node:test)
+        run: npm test
+

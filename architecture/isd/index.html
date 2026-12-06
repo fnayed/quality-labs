@@ -1,0 +1,921 @@
+
+<!DOCTYPE html>
+
+<html class="no-js" lang="uk">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="https://fnayed.github.io/quality-labs/architecture/isd/" rel="canonical"/>
+<link href="../sdd/" rel="prev"/>
+<link href="../adr/ADR-0001-postgresql/" rel="next"/>
+<link href="../../assets/images/favicon.png" rel="icon"/>
+<meta content="mkdocs-1.6.1, mkdocs-material-9.5.49" name="generator"/>
+<title>ISD - Task List — база знань</title>
+<link href="../../assets/stylesheets/main.6f8fc17f.min.css" rel="stylesheet"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback" rel="stylesheet"/>
+<style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+<link href="../../assets/_mkdocstrings.css" rel="stylesheet"/>
+<script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+</head>
+<body dir="ltr">
+<input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
+<input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
+<label class="md-overlay" for="__drawer"></label>
+<div data-md-component="skip">
+<a class="md-skip" href="#infrastructure-specification-document--task-list">
+          Перейти до змісту
+        </a>
+</div>
+<div data-md-component="announce">
+</div>
+<header class="md-header md-header--shadow" data-md-component="header">
+<nav aria-label="Хедер" class="md-header__inner md-grid">
+<a aria-label="Task List — база знань" class="md-header__button md-logo" data-md-component="logo" href="../.." title="Task List — база знань">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"></path></svg>
+</a>
+<label class="md-header__button md-icon" for="__drawer">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+</label>
+<div class="md-header__title" data-md-component="header-title">
+<div class="md-header__ellipsis">
+<div class="md-header__topic">
+<span class="md-ellipsis">
+            Task List — база знань
+          </span>
+</div>
+<div class="md-header__topic" data-md-component="header-topic">
+<span class="md-ellipsis">
+            
+              ISD
+            
+          </span>
+</div>
+</div>
+</div>
+<script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+<label class="md-header__button md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+</label>
+<div class="md-search" data-md-component="search" role="dialog">
+<label class="md-search__overlay" for="__search"></label>
+<div class="md-search__inner" role="search">
+<form class="md-search__form" name="search">
+<input aria-label="Пошук" autocapitalize="off" autocomplete="off" autocorrect="off" class="md-search__input" data-md-component="search-query" name="query" placeholder="Пошук" required="" spellcheck="false" type="text"/>
+<label class="md-search__icon md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+</label>
+<nav aria-label="Шукати" class="md-search__options">
+<button aria-label="Очистити" class="md-search__icon md-icon" tabindex="-1" title="Очистити" type="reset">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+</button>
+</nav>
+</form>
+<div class="md-search__output">
+<div class="md-search__scrollwrap" data-md-scrollfix="" tabindex="0">
+<div class="md-search-result" data-md-component="search-result">
+<div class="md-search-result__meta">
+            Пошук розпочато
+          </div>
+<ol class="md-search-result__list" role="presentation"></ol>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="md-header__source">
+<a class="md-source" data-md-component="source" href="https://github.com/fnayed/quality-labs" title="Перейти до вихідного коду">
+<div class="md-source__icon md-icon">
+<svg viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 6.7.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81"></path></svg>
+</div>
+<div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+</div>
+</nav>
+</header>
+<div class="md-container" data-md-component="container">
+<main class="md-main" data-md-component="main">
+<div class="md-main__inner md-grid">
+<div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="Навігація" class="md-nav md-nav--primary" data-md-level="0">
+<label class="md-nav__title" for="__drawer">
+<a aria-label="Task List — база знань" class="md-nav__button md-logo" data-md-component="logo" href="../.." title="Task List — база знань">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"></path></svg>
+</a>
+    Task List — база знань
+  </label>
+<div class="md-nav__source">
+<a class="md-source" data-md-component="source" href="https://github.com/fnayed/quality-labs" title="Перейти до вихідного коду">
+<div class="md-source__icon md-icon">
+<svg viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 6.7.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81"></path></svg>
+</div>
+<div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+</div>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item md-nav__item--section md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_1" type="checkbox"/>
+<label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="">
+<span class="md-ellipsis">
+    1. Що це і як запустити?
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_1_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_1">
+<span class="md-nav__icon md-icon"></span>
+            1. Що це і як запустити?
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../..">
+<span class="md-ellipsis">
+    Головна
+  </span>
+<span class="md-status md-status--published"></span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--section md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+<span class="md-ellipsis">
+    2. Developer Docs
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_2_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_2">
+<span class="md-nav__icon md-icon"></span>
+            2. Developer Docs
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../developer/contributing/">
+<span class="md-ellipsis">
+    Як долучитися
+  </span>
+<span class="md-status md-status--published"></span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../developer/local-setup/">
+<span class="md-ellipsis">
+    Локальне середовище
+  </span>
+<span class="md-status md-status--published"></span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../developer/code-standards/">
+<span class="md-ellipsis">
+    Стандарти коду
+  </span>
+<span class="md-status md-status--published"></span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--section md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_3" type="checkbox"/>
+<label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+<span class="md-ellipsis">
+    3. API Docs
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_3_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_3">
+<span class="md-nav__icon md-icon"></span>
+            3. API Docs
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../api/">
+<span class="md-ellipsis">
+    Довідка OpenAPI
+  </span>
+<span class="md-status md-status--published"></span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../api/reference/">
+<span class="md-ellipsis">
+    Довідник коду
+  </span>
+<span class="md-status md-status--published"></span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+<input checked="" class="md-nav__toggle md-toggle" id="__nav_4" type="checkbox"/>
+<label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+<span class="md-ellipsis">
+    4. Architecture Docs
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="true" aria-labelledby="__nav_4_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_4">
+<span class="md-nav__icon md-icon"></span>
+            4. Architecture Docs
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../sdd/">
+<span class="md-ellipsis">
+    SDD
+  </span>
+<span class="md-status md-status--published"></span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--active">
+<input class="md-nav__toggle md-toggle" id="__toc" type="checkbox"/>
+<label class="md-nav__link md-nav__link--active" for="__toc">
+<span class="md-ellipsis">
+    ISD
+  </span>
+<span class="md-status md-status--published"></span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<a class="md-nav__link md-nav__link--active" href="./">
+<span class="md-ellipsis">
+    ISD
+  </span>
+<span class="md-status md-status--published"></span>
+</a>
+<nav aria-label="Зміст" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      Зміст
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#середовища">
+<span class="md-ellipsis">
+      Середовища
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#компоненти">
+<span class="md-ellipsis">
+      Компоненти
+    </span>
+</a>
+<nav aria-label="Компоненти" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#frontend">
+<span class="md-ellipsis">
+      Frontend
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#backend">
+<span class="md-ellipsis">
+      Backend
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#database">
+<span class="md-ellipsis">
+      Database
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#порядок-старту">
+<span class="md-ellipsis">
+      Порядок старту
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#cicd">
+<span class="md-ellipsis">
+      CI/CD
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#моніторинг-і-резервне-копіювання">
+<span class="md-ellipsis">
+      Моніторинг і резервне копіювання
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#експлуатаційні-процедури">
+<span class="md-ellipsis">
+      Експлуатаційні процедури
+    </span>
+</a>
+<nav aria-label="Експлуатаційні процедури" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#розгортання-версії">
+<span class="md-ellipsis">
+      Розгортання версії
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#оновлення-з-міграціями">
+<span class="md-ellipsis">
+      Оновлення з міграціями
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#відновлення-після-відмови">
+<span class="md-ellipsis">
+      Відновлення після відмови
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#rto-і-rpo">
+<span class="md-ellipsis">
+      RTO і RPO
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#backup-policy">
+<span class="md-ellipsis">
+      Backup policy
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#restore-drill">
+<span class="md-ellipsis">
+      Restore drill
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../adr/ADR-0001-postgresql/">
+<span class="md-ellipsis">
+    ADR-0001 PostgreSQL
+  </span>
+<span class="md-status md-status--published"></span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../adr/ADR-0002-fastapi-rest/">
+<span class="md-ellipsis">
+    ADR-0002 FastAPI REST
+  </span>
+<span class="md-status md-status--published"></span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../adr/ADR-0003-api-first-openapi/">
+<span class="md-ellipsis">
+    ADR-0003 API-first
+  </span>
+<span class="md-status md-status--published"></span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--section md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_5" type="checkbox"/>
+<label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+<span class="md-ellipsis">
+    Експлуатація (SRE)
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_5_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_5">
+<span class="md-nav__icon md-icon"></span>
+            Експлуатація (SRE)
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../runbooks/RB-001/">
+<span class="md-ellipsis">
+    RB-001 Реліз і відкат
+  </span>
+<span class="md-status md-status--published"></span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../sre/slo/">
+<span class="md-ellipsis">
+    SLA / SLO / SLI
+  </span>
+<span class="md-status md-status--published"></span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../changes/RFC-001/">
+<span class="md-ellipsis">
+    RFC-001
+  </span>
+<span class="md-status md-status--published"></span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../changes/CCB-001/">
+<span class="md-ellipsis">
+    CCB-001
+  </span>
+<span class="md-status md-status--published"></span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../incidents/INC-001/">
+<span class="md-ellipsis">
+    INC-001 Post-Mortem
+  </span>
+<span class="md-status md-status--published"></span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../legacy/init-db/">
+<span class="md-ellipsis">
+    Legacy: init_db
+  </span>
+<span class="md-status md-status--published"></span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../maintenance-plan/">
+<span class="md-ellipsis">
+    План супроводу
+  </span>
+<span class="md-status md-status--published"></span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--section md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_6" type="checkbox"/>
+<label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+<span class="md-ellipsis">
+    Супровід документації
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_6_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_6">
+<span class="md-nav__icon md-icon"></span>
+            Супровід документації
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../maintenance/">
+<span class="md-ellipsis">
+    Регламент підтримки
+  </span>
+<span class="md-status md-status--published"></span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../audit/inventory/">
+<span class="md-ellipsis">
+    Аудит документації
+  </span>
+<span class="md-status md-status--published"></span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../handover/">
+<span class="md-ellipsis">
+    Handover
+  </span>
+<span class="md-status md-status--published"></span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../changelog/">
+<span class="md-ellipsis">
+    Журнал змін
+  </span>
+<span class="md-status md-status--published"></span>
+</a>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="Зміст" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      Зміст
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#середовища">
+<span class="md-ellipsis">
+      Середовища
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#компоненти">
+<span class="md-ellipsis">
+      Компоненти
+    </span>
+</a>
+<nav aria-label="Компоненти" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#frontend">
+<span class="md-ellipsis">
+      Frontend
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#backend">
+<span class="md-ellipsis">
+      Backend
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#database">
+<span class="md-ellipsis">
+      Database
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#порядок-старту">
+<span class="md-ellipsis">
+      Порядок старту
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#cicd">
+<span class="md-ellipsis">
+      CI/CD
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#моніторинг-і-резервне-копіювання">
+<span class="md-ellipsis">
+      Моніторинг і резервне копіювання
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#експлуатаційні-процедури">
+<span class="md-ellipsis">
+      Експлуатаційні процедури
+    </span>
+</a>
+<nav aria-label="Експлуатаційні процедури" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#розгортання-версії">
+<span class="md-ellipsis">
+      Розгортання версії
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#оновлення-з-міграціями">
+<span class="md-ellipsis">
+      Оновлення з міграціями
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#відновлення-після-відмови">
+<span class="md-ellipsis">
+      Відновлення після відмови
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#rto-і-rpo">
+<span class="md-ellipsis">
+      RTO і RPO
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#backup-policy">
+<span class="md-ellipsis">
+      Backup policy
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#restore-drill">
+<span class="md-ellipsis">
+      Restore drill
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-content" data-md-component="content">
+<article class="md-content__inner md-typeset">
+<h1 id="infrastructure-specification-document--task-list">Infrastructure Specification Document — Task List<a class="headerlink" href="#infrastructure-specification-document--task-list" title="Permanent link">¶</a></h1>
+<h2 id="середовища">Середовища<a class="headerlink" href="#середовища" title="Permanent link">¶</a></h2>
+<table>
+<thead>
+<tr>
+<th>Середовище</th>
+<th>Топологія</th>
+<th>Запуск</th>
+<th>Змінні (без секретів)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dev</td>
+<td>Docker Compose, 3 контейнери</td>
+<td><code>docker compose up --build</code></td>
+<td><code>APP_ENV=docker-compose</code>, <code>LOG_LEVEL=info</code></td>
+</tr>
+<tr>
+<td>test</td>
+<td>GitHub Actions runner, SQLite</td>
+<td>автоматично на PR</td>
+<td><code>DATABASE_URL=sqlite:///./test.db</code></td>
+</tr>
+<tr>
+<td>production</td>
+<td>Docker-хост, Compose + зовнішній том</td>
+<td><code>docker compose -f docker-compose.yml up -d</code></td>
+<td><code>APP_ENV=prod</code>, <code>LOG_LEVEL=warning</code></td>
+</tr>
+</tbody>
+</table>
+<p>Пароль БД у production передається через <code>.env</code>, який не комітиться.</p>
+<h2 id="компоненти">Компоненти<a class="headerlink" href="#компоненти" title="Permanent link">¶</a></h2>
+<h3 id="frontend">Frontend<a class="headerlink" href="#frontend" title="Permanent link">¶</a></h3>
+<p>Образ <code>nginx:alpine</code>, порт 8080 → 80, <code>nginx.conf</code> проксує <code>/api</code> на <code>backend:8000</code>.</p>
+<h3 id="backend">Backend<a class="headerlink" href="#backend" title="Permanent link">¶</a></h3>
+<p>Образ <code>python:3.12-slim</code>, <code>uvicorn</code> на порту 8000. Health-перевірка: <code>GET /api/health</code>.
+При старті 15 спроб підключитися до БД з інтервалом 2 с.</p>
+<h3 id="database">Database<a class="headerlink" href="#database" title="Permanent link">¶</a></h3>
+<p><code>postgres:16-alpine</code>, том <code>db-data</code>, healthcheck <code>pg_isready</code>.</p>
+<h2 id="порядок-старту">Порядок старту<a class="headerlink" href="#порядок-старту" title="Permanent link">¶</a></h2>
+<p><code>db</code> (healthy) → <code>backend</code> (healthy, <code>GET /api/health</code>) → <code>frontend</code>.</p>
+<p>Frontend не стартує, доки backend не пройде health-перевірку: при падінні бекенду
+спочатку відновлюють БД, потім backend, і лише після цього frontend.</p>
+<h2 id="cicd">CI/CD<a class="headerlink" href="#cicd" title="Permanent link">¶</a></h2>
+<table>
+<thead>
+<tr>
+<th>Тригер</th>
+<th>Стадії</th>
+<th>Quality Gates</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PR у main, push у main, тег <code>v*</code></td>
+<td>backend: install → compileall → ruff → pytest; frontend: npm ci → build → eslint → node:test</td>
+<td>ruff 0 помилок, форматування, pytest зелені, eslint 0 помилок</td>
+</tr>
+</tbody>
+</table>
+<h2 id="моніторинг-і-резервне-копіювання">Моніторинг і резервне копіювання<a class="headerlink" href="#моніторинг-і-резервне-копіювання" title="Permanent link">¶</a></h2>
+<ul>
+<li>Перевірка доступності: <code>GET /api/health</code> кожні 30 с.</li>
+<li>Логи: stdout контейнерів, <code>docker compose logs</code>.</li>
+<li>Резервна копія: щоденний <code>pg_dump</code> о 03:00 UTC.</li>
+<li><strong>RTO = 30 хв</strong> — перезапуск контейнерів + відновлення дампу (обсяг БД &lt; 5 МБ, ~2 хв).</li>
+<li><strong>RPO = 24 год</strong> — щоденна копія.</li>
+</ul>
+<h2 id="експлуатаційні-процедури">Експлуатаційні процедури<a class="headerlink" href="#експлуатаційні-процедури" title="Permanent link">¶</a></h2>
+<h3 id="розгортання-версії">Розгортання версії<a class="headerlink" href="#розгортання-версії" title="Permanent link">¶</a></h3>
+<p>Процедура, health-перевірка і відкат — у <a href="../../runbooks/RB-001/">RB-001</a>.</p>
+<h3 id="оновлення-з-міграціями">Оновлення з міграціями<a class="headerlink" href="#оновлення-з-міграціями" title="Permanent link">¶</a></h3>
+<ol>
+<li>Прочитати запис версії в <a href="../../changelog/">журналі змін</a>: чи є міграція даних.</li>
+<li>Зробити позачерговий дамп (крок 2 RB-001).</li>
+<li>Запустити міграцію до старту нової версії бекенду; міграція має бути зворотною.</li>
+</ol>
+<h3 id="відновлення-після-відмови">Відновлення після відмови<a class="headerlink" href="#відновлення-після-відмови" title="Permanent link">¶</a></h3>
+<p>Порядок підняття з урахуванням залежностей:</p>
+<ol>
+<li><code>docker compose up -d db</code> → дочекатися <code>pg_isready</code> (healthy).</li>
+<li>За потреби відновити дані: <code>pg_restore -U app -d tasks --clean &lt; останній.dump</code>.</li>
+<li><code>docker compose up -d backend</code> → <code>GET /api/health</code> = 200.</li>
+<li><code>docker compose up -d frontend</code>.</li>
+</ol>
+<h3 id="rto-і-rpo">RTO і RPO<a class="headerlink" href="#rto-і-rpo" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Показник</th>
+<th>Ціль</th>
+<th>Розрахунок</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RTO</td>
+<td><strong>30 хв</strong></td>
+<td>виявлення алертом 1.5 хв + реакція L1 15 хв + підняття БД 1 хв + <code>pg_restore</code> (&lt; 5 МБ) 2 хв + backend і frontend 2 хв + перевірка 5 хв ≈ 27 хв</td>
+</tr>
+<tr>
+<td>RPO</td>
+<td><strong>24 год</strong></td>
+<td>щоденна повна копія; при збої перед черговою копією втрачаються зміни за добу</td>
+</tr>
+</tbody>
+</table>
+<h2 id="backup-policy">Backup policy<a class="headerlink" href="#backup-policy" title="Permanent link">¶</a></h2>
+<table>
+<thead>
+<tr>
+<th>Параметр</th>
+<th>Значення</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Обсяг даних</td>
+<td>&lt; 5 МБ (таблиця <code>tasks</code>)</td>
+</tr>
+<tr>
+<td>Тип і розклад</td>
+<td>повна копія <code>pg_dump -Fc</code> щодня о 03:00 UTC; позачергова — перед кожним релізом</td>
+</tr>
+<tr>
+<td>Інкрементні копії</td>
+<td>не використовуються: повна копія займає секунди</td>
+</tr>
+<tr>
+<td>Retention</td>
+<td>7 щоденних + 4 щотижневих + 3 щомісячні</td>
+</tr>
+<tr>
+<td>Шифрування</td>
+<td><code>gpg --symmetric --cipher-algo AES256</code>, ключ у менеджері паролів власника</td>
+</tr>
+<tr>
+<td>Правило 3-2-1</td>
+<td>3 копії: робоча БД, <code>/backup</code> на хості (диск), хмарне сховище (об'єктне); 2 типи носіїв; 1 поза майданчиком</td>
+</tr>
+</tbody>
+</table>
+<h2 id="restore-drill">Restore drill<a class="headerlink" href="#restore-drill" title="Permanent link">¶</a></h2>
+<p>Щомісяця (перший понеділок) на окремому контейнері:</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>--name<span class="w"> </span>drill<span class="w"> </span>-e<span class="w"> </span><span class="nv">POSTGRES_PASSWORD</span><span class="o">=</span>x<span class="w"> </span>postgres:16-alpine
+gpg<span class="w"> </span>-d<span class="w"> </span>/backup/latest.dump.gpg<span class="w"> </span>&gt;<span class="w"> </span>/tmp/latest.dump
+docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-i<span class="w"> </span>drill<span class="w"> </span>pg_restore<span class="w"> </span>-U<span class="w"> </span>postgres<span class="w"> </span>-d<span class="w"> </span>postgres<span class="w"> </span>--create<span class="w"> </span>&lt;<span class="w"> </span>/tmp/latest.dump
+docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>drill<span class="w"> </span>psql<span class="w"> </span>-U<span class="w"> </span>postgres<span class="w"> </span>-d<span class="w"> </span>tasks<span class="w"> </span>-c<span class="w"> </span><span class="s2">"SELECT count(*) FROM tasks;"</span>
+docker<span class="w"> </span>rm<span class="w"> </span>-f<span class="w"> </span>drill
+</code></pre></div>
+<p>Критерій успіху: відновлення &lt; 10 хв, кількість рядків збігається з production на
+момент копії. Результат записується в журнал drill; копія, відновлення з якої не
+перевірялося, резервною не вважається.</p>
+<aside class="md-source-file">
+<span class="md-source-file__fact">
+<span class="md-icon" title="Востаннє оновлено">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
+</span>
+<span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">6 грудня 2026 р.</span>
+</span>
+</aside>
+</article>
+</div>
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+</div>
+<button class="md-top md-icon" data-md-component="top" hidden="" type="button">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
+  Повернутись нагору
+</button>
+</main>
+<footer class="md-footer">
+<div class="md-footer-meta md-typeset">
+<div class="md-footer-meta__inner md-grid">
+<div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" rel="noopener" target="_blank">
+      Material for MkDocs
+    </a>
+</div>
+</div>
+</div>
+</footer>
+</div>
+<div class="md-dialog" data-md-component="dialog">
+<div class="md-dialog__inner md-typeset"></div>
+</div>
+<script id="__config" type="application/json">{"base": "../..", "features": ["navigation.sections", "navigation.top", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.6ce7567c.min.js", "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0456\u0439\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u0421\u043a\u043e\u043f\u0456\u044e\u0432\u0430\u0442\u0438 \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0429\u0435 1 \u0437\u0431\u0456\u0433 \u043d\u0430 \u0446\u0456\u0439 \u0441\u0442\u043e\u0440\u0456\u043d\u0446\u0456", "search.result.more.other": "\u0429\u0435 # \u0437\u0431\u0456\u0433\u0456\u0432 \u043d\u0430 \u0446\u0456\u0439 \u0441\u0442\u043e\u0440\u0456\u043d\u0446\u0456", "search.result.none": "\u0417\u0431\u0456\u0433\u0456\u0432 \u043d\u0435 \u0437\u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u0417\u043d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0437\u0431\u0456\u0433", "search.result.other": "\u0417\u043d\u0430\u0439\u0434\u0435\u043d\u043e # \u0437\u0431\u0456\u0433\u0456\u0432", "search.result.placeholder": "\u0420\u043e\u0437\u043f\u043e\u0447\u043d\u0456\u0442\u044c \u043f\u0438\u0441\u0430\u0442\u0438 \u0434\u043b\u044f \u043f\u043e\u0448\u0443\u043a\u0443", "search.result.term.missing": "\u041d\u0435 \u0437\u043d\u0430\u0439\u0434\u0435\u043d\u043e \u0437\u0430\u043f\u0438\u0442\u0443", "select.version": "\u041e\u0431\u0440\u0430\u0442\u0438 \u0432\u0435\u0440\u0441\u0456\u044e"}}</script>
+<script src="../../assets/javascripts/bundle.88dd0f4e.min.js"></script>
+<script>document$.subscribe(() => {
+            window.update_swagger_ui_iframe_height = function (id) {
+                var iFrameID = document.getElementById(id);
+                if (iFrameID) {
+                    full_height = (iFrameID.contentWindow.document.body.scrollHeight + 80) + "px";
+                    iFrameID.height = full_height;
+                    iFrameID.style.height = full_height;
+                }
+            }
+        
+            let iframe_id_list = []
+            var iframes = document.getElementsByClassName("swagger-ui-iframe");
+            for (var i = 0; i < iframes.length; i++) { 
+                iframe_id_list.push(iframes[i].getAttribute("id"))
+            }
+        
+            let ticking = true;
+            
+            document.addEventListener('scroll', function(e) {
+                if (!ticking) {
+                    window.requestAnimationFrame(()=> {
+                        let half_vh = window.innerHeight/2;
+                        for(var i = 0; i < iframe_id_list.length; i++) {
+                            let element = document.getElementById(iframe_id_list[i])
+                            if(element==null){
+                                return
+                            }
+                            let diff = element.getBoundingClientRect().top
+                            if(element.contentWindow.update_top_val){
+                                element.contentWindow.update_top_val(half_vh - diff)
+                            }
+                        }
+                        ticking = false;
+                    });
+                    ticking = true;
+                }
+            });
+        
+            const dark_scheme_name = "slate"
+            
+            window.scheme = document.body.getAttribute("data-md-color-scheme")
+            const options = {
+                attributeFilter: ['data-md-color-scheme'],
+            };
+            function color_scheme_callback(mutations) {
+                for (let mutation of mutations) {
+                    if (mutation.attributeName === "data-md-color-scheme") {
+                        scheme = document.body.getAttribute("data-md-color-scheme")
+                        var iframe_list = document.getElementsByClassName("swagger-ui-iframe")
+                        for(var i = 0; i < iframe_list.length; i++) {
+                            var ele = iframe_list.item(i);
+                            if (ele) {
+                                if (scheme === dark_scheme_name) {
+                                    ele.contentWindow.enable_dark_mode();
+                                } else {
+                                    ele.contentWindow.disable_dark_mode();
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            observer = new MutationObserver(color_scheme_callback);
+            observer.observe(document.body, options);
+            })</script></body>
+</html>
